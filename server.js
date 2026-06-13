@@ -23,11 +23,11 @@ app.post('/api/register', async (req, res) => {
     );
     res.json({ ok: true });
   } catch (e) {
+    console.error('REGISTER ERROR:', e.code, '|', e.message);
     if (e.code === 'ER_DUP_ENTRY') return res.status(409).json({ error: 'EMAIL_EXISTS' });
     res.status(500).json({ error: 'SERVER' });
   }
 });
-
 // ---------- LOGIN ----------
 app.post('/api/login', async (req, res) => {
   const { email, password } = req.body;
